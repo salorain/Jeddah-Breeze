@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jvr"
+version = "0.1.0"
+description = "Jeddah Velocity Ratio: a design-attributable ventilation metric, data pipeline and simulations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "matplotlib>=3.8", "numba>=0.59",
+  "shapely>=2.0", "pyproj>=3.6", "pyarrow>=15", "requests>=2.31", "pythermalcomfort>=2.10",
+]
+
+[project.optional-dependencies]
+data = ["omfiles>=1.0", "pygrib>=2.1", "rasterio>=1.3", "fsspec>=2024.2", "aiohttp>=3.9"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["jvr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: multi-second physics runs (deselect with -m 'not slow')"]
